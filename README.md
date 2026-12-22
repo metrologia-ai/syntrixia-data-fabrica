@@ -6,8 +6,6 @@
 
 **Created:** 2026-11-27
 
-Revision history: README-CHANGELOG.md
-
 ## 0. Solution Overview
 
 Syntrixia® DataFabrica™ AI is the agentic data-processing layer of the Syntrixia® suite, and this repository gives its baseline solution architecture, to use as a reference architecture for your own plant. It takes the equipment and device telemetry that TelemetryConnect™ AI collects (equipment connects to DataFabrica™ AI through TelemetryConnect™ AI, which is optional to purchase but required for correct operation, as the path that collects telemetry and returns approved commands to the equipment), validates, cleanses, normalizes and enriches it, detects failure patterns as they form with seven Complex Event Processing (CEP) patterns, all enabled, plus fault-detection models, and turns what it finds into alerts, maintenance recommendations and process-control adjustments, coordinated by fifteen specialized AI agents (thirteen running by default; the text and voice notification agents stay off until you enable them) over a governed data foundation of data catalog, metadata management, quality rules and lineage. It is bundled as nine functional domains, each a group of services on a Kubernetes cluster addressed by a domain-style name such as `ingest.<domain>`; the observe domain is served by Syntrixia® ObserveSpace™, the shared observability product of the suite. The architecture is multitenant and multi-region: each tenant is isolated by namespace, storage prefix and quota, and a multi-site deployment runs one cluster per region under the same configuration model.

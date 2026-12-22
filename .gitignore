@@ -209,14 +209,14 @@ agent-skills/claude_code/state/subagent-usage.tsv
 *CHANGELOG.html
 
 # Marketing-only repo (master 2026-11-27, D-LTU-MARKETING-REPOS): ignore every file and directory,
-# except .gitignore, README.md and licenses/*.md (no licenses/*CHANGELOG.md, no licenses/SCHEDULE-T.md);
-# git*.sh, ARCH guides, OVERVIEW.md, root license files and html/ are local-only
-# (master 2026-11-27, LTU-LICENSES-GITIGNORE). Must stay the LAST block.
+# except the five published files (LTU101 allowlist, master ruling 2026-12-20): .gitignore, README.md,
+# licenses/METROLOGIA-LICENSE.md, licenses/METROLOGIA-FREE-LICENSE.md, licenses/LICENSE-REQUEST.md
+# (matches push_product_repo.sh); everything else is local-only. Must stay the LAST block.
 /*
 !/.gitignore
 !/README.md
 !/licenses/
 /licenses/*
-!/licenses/*.md
-/licenses/*CHANGELOG.md
-/licenses/SCHEDULE-T.md
+!/licenses/METROLOGIA-LICENSE.md
+!/licenses/METROLOGIA-FREE-LICENSE.md
+!/licenses/LICENSE-REQUEST.md

@@ -183,7 +183,7 @@ Syntrixia® DataFabrica™ AI is the agentic data-processing layer of the Syntri
 
 DataFabrica™ AI runs with local LLM inference, so by default prompts and data stay inside your network; connectors to outside services are off until you enable them. It is built for manufacturers in semiconductor equipment and parts supply, the defense supply chain, automotive, EV and battery, medical devices, and utilities and power. Syntrixia® is source-available (not open source) under the free Metrologia Syntrixia® License-to-Use. In short (the license text controls):
 
-- Eligibility: 100 to 3000 employees, counted together with all affiliates.
+- Eligibility: up to 3000 employees, counted together with all affiliates.
 - Free of charge: no license fee; support, maintenance, updates and training only under a separate written agreement.
 - On-premises only: run it on hardware you control at your own sites, never on public cloud or any third-party hosting.
 - Internal use only: no selling, sublicensing, lending, hosting for others or providing it as a service.

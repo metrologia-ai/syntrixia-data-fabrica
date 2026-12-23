@@ -4,7 +4,7 @@
 
 **Copyright (c) 2024-2027 Metrologia, LLC. All Rights Reserved.**
 
-**Created:** 2026-11-27
+**Created:** 2026-11-28
 
 ## 0. Solution Overview
 
@@ -139,110 +139,6 @@ Syntrixia® DataFabrica™ AI is the agentic data-processing layer of the Syntri
 - Portability: names describe function, so the same map holds whichever implementation sits behind a service.
 
 ## 3. Integration Architecture
-
-### 3.1 Sequence Diagram
-
-```
-            Telemetry                                                               Process
- Equipment Connect™ AI  ingest    events    stream    agents  lakehouse  catalog   Engineer
-     |          |          |         |         |         |         |         |         |
-     |--------->|--------->|         |         |         |         |         |         |   1 native telemetry, collected
-     |          |          #         |         |         |         |         |         |   2 validate, normalize
-     |          |          |-------->|         |         |         |         |         |   3 publish event
-     |          |          |         |-------->|         |         |         |         |   4 stream events
-     |          |          |         |---------------------------->|         |         |   5 land raw records
-     |          |          |         |         #         |         |         |         |   6 match CEP patterns
-     |          |          |         |<--------|         |         |         |         |   7 publish detection
-     |          |          |         |------------------>|         |         |         |   8 deliver detection
-     |          |          |         |         |         |-------->|         |         |   9 query history
-     |          |          |         |         |         |------------------>|         |  10 resolve context and lineage
-     |          |          |         |         |         #         |         |         |  11 reason with local LLM
-     |          |          |         |         |         |-------->|         |         |  12 write enriched data
-     |          |          |         |         |         |         |-------->|         |  13 register lineage
-     |          |          |         |         |         |---------------------------->|  14 alert and recommendation
-     |          |          |         |         |         |<----------------------------|  15 approve process or recipe adjustment
-     |          |          |<----------------------------|         |         |         |  16 control adjustment
-     |<---------|<---------|         |         |         |         |         |         |  17 setpoint command
-     |          |          |         |         |         |         |         |         |
-```
-
-| Stage     | Steps    | What happens                                                    |
-|:----------|:---------|:----------------------------------------------------------------|
-| Ingest    | 1 to 3   | Collected telemetry is validated, normalized and published      |
-| Detect    | 4 to 8   | CEP patterns match on the stream while raw records are stored   |
-| Transform | 9 to 13  | Agents add context, enrich the data and record lineage          |
-| Act       | 14 to 17 | Alert, approval, then the adjustment back to the equipment      |
-
-`#` marks work done inside one domain.
-
-- Scope: control flows end to end through the four stages.
-- Collection: equipment connects to DataFabrica™ AI through TelemetryConnect™ AI, the required data collection and command return path, in step 1 and back in step 17.
-- Detection: never waits for storage; DataFabrica™ AI lands raw records into the lakehouse in parallel with pattern matching.
-- Context: agents add equipment context before they recommend.
-- Process Engineer: defines the manufacturing process and recipe, and receives alerts and recommendations.
-- Approval: a process-control or recipe adjustment returns to the equipment through TelemetryConnect™ AI only after the Process Engineer approves it.
-- Policy: the approval step is configurable per action type.
-
-### 3.2 Integration Architecture and Data Boundary
-
-```
- ---- Network boundary: by default, no data path to any outside service ------------------------------------
-
-  Equipment and tools -----+   +------------------------+
-                           |   | TelemetryConnect™ AI   |
-  Sensors and IoT devices -+   | collect, connect       |
-                           +-->|                        |<--+
-  Servers and storage -----+   | optional to purchase,  |   |
-                           |   | required to operate    |   |
-  Network and power assets +   +------------------------+   v
-                                              +-------------------------+     +---------------------------+
-                                              | DataFabrica™ AI         |<--->| DataFabrica™ Lakehouse    |
-                                              | (this product)          |     | govern, store             |
-                                              |                         |     +---------------------------+
-                                              | ingest  events  stream  |<--->| ModellusFabrica™ AI       |
-                                              | agents  lakehouse       |     | model, predict            |
-                                              | catalog search  access  |     +---------------------------+
-                                              | observe                 |<--->| EqpLife Ontology™         |
-                                              | detect, transform, act  |     | equipment knowledge graph |
-                                              |                         |     +---------------------------+
-                                              |                         |---->| ObserveSpace™             |
-                                              |                         |     | observe, alert            |
-                                              +------------+------------+     +---------------------------+
-                                                           |
-        +----------------+----------------+----------------+----------------+
-        v                v                v                v                v
-   Corporate        Equipment        Manufacturing    Notification     Reporting and
-   identity         maintenance      execution,       channels         analytics tools
-   directory        management       process control  (warning and     (data mesh
-   (single sign-on, (PM and PdM)     (process and     alerts)          dashboard)
-   OIDC)                             recipe
-                                     adjustments)
-
- -----------------------------------------------------------------------------------------------------------
-```
-
-| Neighbor                                 | Direction    | Interface                                                 |
-|:-----------------------------------------|:-------------|:----------------------------------------------------------|
-| Plant equipment, sensors, servers        | In, and back | Through TelemetryConnect™ AI, over its native protocols   |
-| TelemetryConnect™ AI (suite, required)   | Both         | Required to operate; telemetry in, approved commands back |
-| Syntrixia® ObserveSpace™ (suite)         | Out          | Metrics, logs, traces, LLM and agent traces               |
-| DataFabrica™ Lakehouse (suite)           | Both         | Raw records landed in; governed tables, catalog, lineage  |
-| ModellusFabrica™ AI (suite)              | Both         | Training data out, model scores in                        |
-| EqpLife Ontology™ (suite)                | Both         | Equipment knowledge graph: equipment context for agents   |
-| Corporate identity directory             | In           | Single sign-on (OIDC federation)                          |
-| Equipment maintenance management         | Out          | Work orders and recommendations (PM and PdM)              |
-| Manufacturing execution, process control | Out          | Approved process and recipe adjustments                   |
-| Notification channels                    | Out          | Warnings and alerts                                       |
-| Reporting and analytics tools            | Out          | SQL access, data mesh dashboard                           |
-
-- Inputs: TelemetryConnect™ AI is the data collection and command return path: it is optional to purchase but required for correct operation, because equipment connects to DataFabrica™ AI only through it; DataFabrica™ AI receives its telemetry on the event backbone and sends approved commands back through it.
-- Suite: it lands raw records into DataFabrica™ Lakehouse and feeds ModellusFabrica™ AI; those products and EqpLife Ontology™ are optional neighbors, and a domain that two installed products both define is deployed once (see Ownership in section 1).
-- Observability: DataFabrica™ AI sends its metrics, logs and traces, and its LLM and agent traces, to Syntrixia® ObserveSpace™, which serves the observe domain.
-- Equipment context: EqpLife Ontology™ is the semiconductor equipment knowledge graph, modelling equipment down to subsystems, components and sensors and how faults propagate.
-- Enterprise: systems connect through single sign-on, work-order, process-control, notification and SQL interfaces.
-- Data boundary: by default every connection stays inside your network boundary, and local LLM inference keeps prompts and data inside your network; connectors to outside services (externally hosted models, text and voice notification) are off until you enable them.
-
-### 3.3 Solution Configuration, Multitenancy and Multi-Region
 
 ```
   Configuration sources            Controlled rollout               Running cluster

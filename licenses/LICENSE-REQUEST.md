@@ -1,4 +1,4 @@
-# Syntrixia® TelemetryConnect™ AI License Request
+# Syntrixia® DataFabrica™ AI License Request
 
 **Document:** LICENSE-REQUEST.md
 
@@ -7,7 +7,7 @@
 **Last Updated:** 2026-12-21
 **Created:** 2026-11-27
 
-Apply for a free on-premises License to Use for Syntrixia® TelemetryConnect™ AI under `METROLOGIA-FREE-LICENSE.md`.
+Apply for a free on-premises License to Use for Syntrixia® DataFabrica™ AI under `METROLOGIA-FREE-LICENSE.md`.
 The license is offered to eligible organizations with 100 to 3000 employees, including affiliates, in the USA, Korea,
 Japan and other countries, subject to the export-control and sanctions terms of that license (clause 12).
 Metrologia reviews each request and confirms approval in writing. Every other use is governed by `METROLOGIA-LICENSE.md`.
